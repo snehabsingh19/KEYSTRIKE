@@ -49,9 +49,7 @@ Explore the game, choose your favourite theme, select your difficulty, and start
 
 Practice. Play. Improve. Repeat. ⌨️
 
----
+No Doubt,I will make few more improvements in keystrike gradually and make it more more organised ,by the time please give it a try 
 
-⭐ If you find Keystrike interesting, feel free to explore the repository!
-
-Built with curiosity, creativity, and a love for coding. 💜
+⭐ If you find Keystrike interesting, feel free to explore the repository!   Built with curiosity, creativity, and a love for coding. 💜
 
