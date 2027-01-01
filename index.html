@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="KEYSTRIKE — A futuristic typing arcade game. Type Fast. Strike Hard. Test your speed, master your accuracy, and become a typing legend."
+  />
+  <title>KEYSTRIKE — Type Fast. Strike Hard.</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171C30'/%3E%3Cline x1='10' y1='50' x2='54' y2='14' stroke='%2322D3EE' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%238B5CF6'%3EKS%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Orbitron, Share Tech Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800;900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-glow bg-glow-purple"></div>
+    <div class="bg-glow bg-glow-cyan"></div>
+    <div class="bg-slash"></div>
+    <div class="bg-horizon"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="nav-brand" aria-label="KEYSTRIKE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-text">KS</span>
+          <span class="brand-mark-slash"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">KEYSTRIKE</span>
+          <span class="brand-tagline">PRECISION MEETS SPEED</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">HOME</a>
+        <a href="#play" class="nav-link" data-section="play">PLAY</a>
+        <a href="#leaderboard" class="nav-link" data-section="leaderboard">LEADERBOARD</a>
+        <a href="#about" class="nav-link" data-section="about">ABOUT</a>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker">// TYPE FAST. STRIKE HARD.</p>
+          <h1 class="hero-title">
+            READY TO
+            <span class="hero-title-accent">STRIKE?</span>
+          </h1>
+          <p class="hero-subtitle">
+            Test your speed. Master your accuracy. Become a typing legend.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="start-game-btn">
+              <span>START GAME</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="how-to-play-btn">
+              HOW TO PLAY
+            </button>
+          </div>
+
+          <div class="hero-meta" aria-label="Player status summary">
+            <span class="meta-item meta-card">
+              <span class="meta-label">MODE</span>
+              <strong class="meta-value">ARCADE</strong>
+            </span>
+            <span class="meta-item meta-card">
+              <span class="meta-label">RANK</span>
+              <strong class="meta-value">ROOKIE</strong>
+            </span>
+            <span class="meta-item meta-card">
+              <span class="meta-label">STAGE</span>
+              <strong class="meta-value">02</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Static Game Preview Card -->
+        <aside class="preview-wrapper" aria-label="Static game interface preview">
+          <div class="preview-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+
+            <div class="preview-topbar">
+              <span class="preview-mode">MODE // ARCADE</span>
+              <span class="preview-tag" data-tooltip="Scroll down to play Snake Mode or Space Mode">STATIC PREVIEW</span>
+            </div>
+
+            <div class="preview-stats">
+              <div class="stat-tile">
+                <span class="stat-label">WPM</span>
+                <span class="stat-value stat-cyan">94</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">ACCURACY</span>
+                <span class="stat-value">98.6%</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">TIMER</span>
+                <span class="stat-value stat-purple">00:42</span>
+              </div>
+            </div>
+
+            <div class="preview-terminal" aria-hidden="true">
+              <p class="preview-words">
+                <span class="word-done">surge</span>
+                <span class="word-done">nova</span>
+                <span class="word-done">vect<span class="char-error">a</span>r</span>
+                <span class="word-active"><span class="char-correct">phan</span><span class="caret"></span><span class="char-pending">tom</span></span>
+                <span class="word-pending">eclipse</span>
+                <span class="word-pending">inferno</span>
+                <span class="word-pending">cipher</span>
+                <span class="word-pending">venom</span>
+                <span class="word-pending">pulse</span>
+                <span class="word-pending">void</span>
+                <span class="word-pending">kinetic</span>
+                <span class="word-pending">blade</span>
+              </p>
+
+              <div class="preview-input-bar">
+                <span class="input-prompt">&gt;</span>
+                <span class="input-typed">phan</span><span class="input-cursor"></span>
+                <span class="input-hint">typing locked — preview</span>
+              </div>
+            </div>
+
+            <div class="preview-progress-wrap">
+              <div class="preview-progress-meta">
+                <span>SESSION PROGRESS</span>
+                <span>30%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <span>COMBO <strong class="combo-highlight">x14</strong></span>
+              <span>KEYS <strong class="combo-light">188 / 191</strong></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Play Section: Mode Selection + Playable Arcade Arena -->
+    <section class="section section-play" id="play">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">// ARCADE TERMINAL</p>
+          <h2 class="section-title">CHOOSE YOUR MODE</h2>
+          <p class="section-subtitle">
+            Select a mission duration and launch into either Snake Mode or Space Mode.
+            The countdown starts only when you begin playing.
+          </p>
+        </div>
+
+        <!-- 1. Mode Selection Screen -->
+        <div class="mode-select-view" id="mode-select-view">
+          <div class="mode-toolbar">
+            <span class="duration-label">MISSION DURATION:</span>
+            <div class="duration-pills" role="group" aria-label="Select game duration">
+              <button type="button" class="duration-pill" data-seconds="30" data-tooltip="30-second sprint">30S</button>
+              <button type="button" class="duration-pill active" data-seconds="60" data-tooltip="Standard arcade round">60S</button>
+              <button type="button" class="duration-pill" data-seconds="120" data-tooltip="Endurance battle">120S</button>
+            </div>
+            <span class="mode-toolbar-note" id="selected-duration-note">60s selected — timer starts in arena</span>
+          </div>
+
+          <div class="modes-grid">
+            <!-- SNAKE MODE Card -->
+            <article class="mode-card mode-card-snake" id="card-snake-mode">
+              <div class="mode-card-glow mode-glow-cyan" aria-hidden="true"></div>
+              <div class="mode-preview mode-preview-snake" aria-hidden="true">
+                <svg class="preview-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Escape boundary -->
+                  <line x1="28" y1="16" x2="28" y2="134" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6" />
+                  <!-- Winding neon serpentine path -->
+                  <path
+                    class="snake-preview-track"
+                    d="M348 80 C 300 22, 232 132, 178 72 C 126 14, 78 128, 32 76"
+                    stroke="url(#snakeGradPreview)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                    opacity="0.22"
+                  />
+                  <path
+                    class="snake-preview-spine"
+                    d="M348 80 C 300 22, 232 132, 178 72 C 126 14, 78 128, 32 76"
+                    stroke="url(#snakeGradPreview)"
+                    stroke-width="2.5"
+                    stroke-dasharray="6 6"
+                  />
+                  <!-- Snake Orb Nodes -->
+                  <g class="snake-orb orb-1">
+                    <circle cx="92" cy="74" r="19" fill="#0D1426" stroke="#22D3EE" stroke-width="2" />
+                    <circle cx="92" cy="74" r="12" stroke="#22D3EE" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.7" />
+                    <!-- Cyber eyes on head -->
+                    <circle cx="84" cy="68" r="2.2" fill="#22D3EE" />
+                    <circle cx="84" cy="80" r="2.2" fill="#22D3EE" />
+                    <path d="M72 74 L62 74 L57 70 M62 74 L57 78" stroke="#22D3EE" stroke-width="1.4" stroke-linecap="round" />
+                    <text x="92" y="108" text-anchor="middle" fill="#22D3EE" font-family="Share Tech Mono, monospace" font-size="11">venom</text>
+                  </g>
+                  <g class="snake-orb orb-2">
+                    <circle cx="188" cy="78" r="16" fill="#0D1426" stroke="#8B5CF6" stroke-width="2" />
+                    <circle cx="188" cy="78" r="10" stroke="#8B5CF6" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.7" />
+                    <text x="188" y="110" text-anchor="middle" fill="#F5F3FF" font-family="Share Tech Mono, monospace" font-size="11">pulse</text>
+                  </g>
+                  <g class="snake-orb orb-3">
+                    <circle cx="282" cy="56" r="14" fill="#0D1426" stroke="#22D3EE" stroke-width="1.6" opacity="0.88" />
+                    <circle cx="282" cy="56" r="8" stroke="#22D3EE" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6" />
+                    <text x="282" y="84" text-anchor="middle" fill="#A5A9BE" font-family="Share Tech Mono, monospace" font-size="10">surge</text>
+                  </g>
+                  <defs>
+                    <linearGradient id="snakeGradPreview" x1="348" y1="80" x2="32" y2="76" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#8B5CF6" />
+                      <stop offset="1" stop-color="#22D3EE" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="mode-card-body">
+                <div class="mode-card-meta">
+                  <span class="mode-badge badge-cyan">SERPENTINE STREAM</span>
+                  <span class="mode-code">MODE // 01</span>
+                </div>
+                <h3 class="mode-title">SNAKE MODE</h3>
+                <p class="mode-desc">
+                  Follow the word trail. Type fast before the words escape.
+                </p>
+                <ul class="mode-features">
+                  <li>Articulated neon cyber-snake body &amp; glowing segments</li>
+                  <li>Winding right-to-left stream with escape barrier</li>
+                  <li>Accelerating speed &amp; chained combo multipliers</li>
+                </ul>
+                <button type="button" class="btn btn-secondary mode-play-btn" id="play-snake-btn">
+                  <span>PLAY SNAKE MODE</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- SPACE MODE Card -->
+            <article class="mode-card mode-card-space" id="card-space-mode">
+              <div class="mode-card-glow mode-glow-purple" aria-hidden="true"></div>
+              <div class="mode-preview mode-preview-space" aria-hidden="true">
+                <svg class="preview-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Subtle perspective grid lines -->
+                  <g opacity="0.18" stroke="#22D3EE" stroke-width="0.6">
+                    <line x1="0" y1="126" x2="360" y2="126" />
+                    <line x1="40" y1="106" x2="320" y2="106" />
+                    <line x1="180" y1="18" x2="20" y2="148" />
+                    <line x1="180" y1="18" x2="340" y2="148" />
+                  </g>
+                  <!-- Stars -->
+                  <circle cx="38" cy="24" r="1.2" fill="#F5F3FF" opacity="0.65" />
+                  <circle cx="318" cy="30" r="1.5" fill="#22D3EE" opacity="0.7" />
+                  <circle cx="240" cy="18" r="1" fill="#F5F3FF" opacity="0.5" />
+                  <circle cx="122" cy="34" r="1.1" fill="#8B5CF6" opacity="0.75" />
+                  <!-- Enemy Orbs with dashed target stems -->
+                  <g class="space-orb space-orb-1">
+                    <circle cx="88" cy="48" r="18" fill="#130E24" stroke="#8B5CF6" stroke-width="1.8" />
+                    <circle cx="88" cy="48" r="11" stroke="#A78BFA" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.8" />
+                    <line x1="88" y1="66" x2="88" y2="82" stroke="#8B5CF6" stroke-width="1" stroke-dasharray="3 2" />
+                    <text x="88" y="93" text-anchor="middle" fill="#C4B5FD" font-family="Share Tech Mono, monospace" font-size="10">eclipse</text>
+                  </g>
+                  <g class="space-orb space-orb-2">
+                    <circle cx="182" cy="42" r="19" fill="#0B1826" stroke="#22D3EE" stroke-width="2" />
+                    <circle cx="182" cy="42" r="12" stroke="#22D3EE" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.8" />
+                    <line x1="182" y1="61" x2="182" y2="78" stroke="#22D3EE" stroke-width="1" stroke-dasharray="3 2" />
+                    <text x="182" y="89" text-anchor="middle" fill="#22D3EE" font-family="Share Tech Mono, monospace" font-size="10">phantom</text>
+                  </g>
+                  <g class="space-orb space-orb-3">
+                    <circle cx="274" cy="54" r="16" fill="#230F1B" stroke="#F43F5E" stroke-width="1.8" />
+                    <circle cx="274" cy="54" r="9.5" stroke="#FB7185" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.8" />
+                    <line x1="274" y1="70" x2="274" y2="84" stroke="#F43F5E" stroke-width="1" stroke-dasharray="3 2" />
+                    <text x="274" y="95" text-anchor="middle" fill="#FDA4AF" font-family="Share Tech Mono, monospace" font-size="10">inferno</text>
+                  </g>
+                  <!-- Laser shot -->
+                  <line class="preview-laser" x1="182" y1="112" x2="182" y2="60" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" />
+                  <!-- Futuristic KEYSTRIKE Spaceship -->
+                  <g transform="translate(182, 126)">
+                    <polygon points="0,-16 -18,12 -7,7 0,13 7,7 18,12" fill="#171C30" stroke="#8B5CF6" stroke-width="1.6" />
+                    <polygon points="0,-12 -6,4 0,1 6,4" fill="#22D3EE" opacity="0.88" />
+                    <line x1="-18" y1="12" x2="-9" y2="-2" stroke="#22D3EE" stroke-width="1.2" opacity="0.7" />
+                    <line x1="18" y1="12" x2="9" y2="-2" stroke="#22D3EE" stroke-width="1.2" opacity="0.7" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="mode-card-body">
+                <div class="mode-card-meta">
+                  <span class="mode-badge badge-purple">ORBITAL COMBAT</span>
+                  <span class="mode-code">MODE // 02</span>
+                </div>
+                <h3 class="mode-title">SPACE MODE</h3>
+                <p class="mode-desc">
+                  Defend your spaceship by typing and destroying incoming words.
+                </p>
+                <ul class="mode-features">
+                  <li>Wireframe constellation orbs descending from deep space</li>
+                  <li>Original vector starfighter firing neon cyan laser bolts</li>
+                  <li>Exploding neon shard bursts &amp; escalating waves</li>
+                </ul>
+                <button type="button" class="btn btn-primary mode-play-btn" id="play-space-btn">
+                  <span>PLAY SPACE MODE</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+
+        <!-- 2. Theme Selection Screen -->
+        <div id="theme-select-view" class="theme-select-view" hidden>
+
+          <div class="section-header">
+            <p class="section-kicker">// WORD DATABASE</p>
+            <h2 class="section-title">CHOOSE YOUR THEME</h2>
+            <p class="section-subtitle">
+              Select a word category for your typing mission.
+            </p>
+            <p class="theme-mode-label">
+              SELECTED MODE:
+              <span id="selected-mode-name">SNAKE MODE</span>
+            </p>
+          </div>
+
+          <div class="theme-options" role="group" aria-label="Choose word theme">
+
+            <button type="button" class="theme-btn" data-theme="space">
+              SPACE
+            </button>
+
+            <button type="button" class="theme-btn" data-theme="school">
+              SCHOOL
+            </button>
+
+            <button type="button" class="theme-btn" data-theme="animal">
+              ANIMALS &amp; BIRDS
+            </button>
+
+            <button type="button" class="theme-btn" data-theme="software">
+              SOFTWARE
+            </button>
+
+            <button type="button" class="theme-btn" data-theme="random">
+              RANDOM THINGS
+            </button>
+
+          </div>
+
+          <div class="theme-actions">
+            <button type="button" class="btn btn-secondary" id="back-to-modes-btn">
+              ← BACK TO MODES
+            </button>
+
+            <button type="button" class="btn btn-primary" id="start-themed-game-btn">
+              <span>START GAME</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+        </div>
+
+
+        <!-- 2. Active Playable Game Arena -->
+        <div class="active-arena-view" id="active-arena-view" hidden>
+          <div class="arena-card" id="arena-card">
+            <!-- Top Control Strip -->
+            <div class="arena-topbar">
+              <div class="arena-mode-info">
+                <span class="status-badge active" id="arena-mode-badge">SPACE MODE</span>
+                <span class="arena-level-pill" id="hud-level">LVL 01</span>
+                <span class="arena-state-text" id="arena-state-text">ACTIVE</span>
+              </div>
+
+              <div class="arena-topbar-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-pause-game">PAUSE</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-restart-game">RESTART</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-back-modes">MODES</button>
+              </div>
+            </div>
+
+            <!-- Shared HUD Panels (Consistent Across Both Modes) -->
+            <div class="arena-hud-strip">
+              <div class="hud-box">
+                <span class="hud-label">WPM</span>
+                <span class="hud-value stat-cyan" id="hud-wpm">0</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">ACCURACY</span>
+                <span class="hud-value" id="hud-accuracy">100%</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">TIMER</span>
+                <span class="hud-value stat-purple" id="hud-timer">01:00</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">SCORE</span>
+                <span class="hud-value" id="hud-score">0</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">COMBO</span>
+                <span class="hud-value stat-cyan" id="hud-combo">x0</span>
+              </div>
+              <div class="hud-box">
+                <span class="hud-label">MISSED</span>
+                <span class="hud-value stat-error" id="hud-missed">0</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="arena-progress-track">
+              <div class="progress-fill" id="arena-progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <!-- Live Canvas Stage -->
+            <div class="arena-stage" id="arena-stage">
+              <canvas
+                id="game-canvas"
+                class="game-canvas"
+                width="1080"
+                height="440"
+                aria-label="KEYSTRIKE live game arena"
+              ></canvas>
+
+              <!-- Pause Overlay -->
+              <div class="stage-overlay" id="pause-overlay" hidden>
+                <div class="stage-overlay-box">
+                  <p class="arena-code-label">// TRANSMISSION PAUSED</p>
+                  <h3 class="arena-placeholder-title">Game Paused</h3>
+                  <div class="arena-controls">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-resume-overlay">RESUME</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-restart-overlay">RESTART</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-modes-overlay">CHOOSE MODE</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Target Typing Console -->
+            <div class="arena-typing-dock">
+              <div class="dock-target">
+                <span class="dock-label" id="dock-target-label">TARGET:</span>
+                <span class="dock-word" id="dock-target-word">waiting...</span>
+              </div>
+
+              <div class="dock-input-wrap">
+                <span class="input-prompt" aria-hidden="true">&gt;</span>
+                <input
+                  type="text"
+                  class="ks-input dock-input"
+                  id="typing-input"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="Type target word directly..."
+                  aria-label="Type the active target word"
+                />
+              </div>
+
+              <span class="dock-hint" id="dock-hint">Esc: Pause</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How To Play Section -->
+    <section class="section" id="how-to-play">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">// MISSION BRIEFING</p>
+          <h2 class="section-title">HOW TO PLAY</h2>
+          <p class="section-subtitle">
+            Four simple rules to sharpen your reflexes and climb the ranks.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="info-card step-card">
+            <span class="step-number">01</span>
+            <h3 class="card-title">Pick Your Sprint</h3>
+            <p class="card-text">
+              Choose a round duration from 15s to 120s before launching into the typing arena.
+            </p>
+          </article>
+
+          <article class="info-card step-card">
+            <span class="step-number">02</span>
+            <h3 class="card-title">Strike Every Key</h3>
+            <p class="card-text">
+              Follow the active word stream in real time. Correct characters lock in cyan; errors flash red.
+            </p>
+          </article>
+
+          <article class="info-card step-card">
+            <span class="step-number">03</span>
+            <h3 class="card-title">Hold Accuracy</h3>
+            <p class="card-text">
+              Balance raw speed with clean precision. Fewer mistakes keep your WPM and combo streak high.
+            </p>
+          </article>
+
+          <article class="info-card step-card">
+            <span class="step-number">04</span>
+            <h3 class="card-title">Beat Your Best</h3>
+            <p class="card-text">
+              When the clock hits zero, inspect your breakdown and restart instantly to set a new record.
+            </p>
+          </article>
+        </div>
+
+        <div class="signal-legend" aria-label="Character highlight colour key">
+          <div class="legend-item">
+            <span class="legend-swatch swatch-cyan"></span>
+            <span class="legend-text">Correct Keystroke</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch swatch-error"></span>
+            <span class="legend-text">Incorrect Keystroke</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch swatch-pending"></span>
+            <span class="legend-text">Upcoming Character</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard Preview Section -->
+    <section class="section section-alt" id="leaderboard">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">// TOP OPERATORS</p>
+          <h2 class="section-title">LEADERBOARD</h2>
+          <p class="section-subtitle">
+            Sample ranking preview. Saved LocalStorage scores arrive in a later stage.
+          </p>
+        </div>
+
+        <div class="table-card">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th scope="col">RANK</th>
+                <th scope="col">PLAYER</th>
+                <th scope="col">WPM</th>
+                <th scope="col">ACCURACY</th>
+                <th scope="col">MODE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="rank-top">
+                <td class="mono rank-num">#01</td>
+                <td class="player-name">PHANTOM_X</td>
+                <td class="mono cyan-text">138</td>
+                <td class="mono">99.4%</td>
+                <td class="mono muted-text">60S</td>
+              </tr>
+              <tr>
+                <td class="mono rank-num">#02</td>
+                <td class="player-name">CYBER_PULSE</td>
+                <td class="mono cyan-text">126</td>
+                <td class="mono">98.8%</td>
+                <td class="mono muted-text">60S</td>
+              </tr>
+              <tr>
+                <td class="mono rank-num">#03</td>
+                <td class="player-name">NOVA_STRIKE</td>
+                <td class="mono cyan-text">119</td>
+                <td class="mono">98.1%</td>
+                <td class="mono muted-text">30S</td>
+              </tr>
+              <tr>
+                <td class="mono rank-num">#04</td>
+                <td class="player-name">VOID_RUNNER</td>
+                <td class="mono cyan-text">104</td>
+                <td class="mono">97.2%</td>
+                <td class="mono muted-text">60S</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">SAMPLE DATA // LOCAL SCORES UNLOCK IN STAGE 04</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="section-kicker">// PROJECT BRIEF</p>
+          <h2 class="section-title">ABOUT KEYSTRIKE</h2>
+          <p class="about-text">
+            KEYSTRIKE is a lightweight, browser-based typing arcade built strictly with
+            HTML5, CSS3, and Vanilla JavaScript. Designed to feel crisp, focused, and
+            built for speed—no bloated frameworks, just direct keyboard feedback.
+          </p>
+          <p class="about-text">
+            The current build uses a temporary <strong>KS</strong> monogram and static
+            interface preview so every layer can be reviewed and refined step by step.
+          </p>
+        </div>
+
+        <div class="roadmap-card">
+          <h3 class="roadmap-heading">BUILD ROADMAP</h3>
+          <ul class="roadmap-list">
+            <li class="roadmap-item">
+              <span class="roadmap-stage">01</span>
+              <span>Core HTML / CSS / JS interface &amp; preview</span>
+              <span class="roadmap-pill">DONE</span>
+            </li>
+            <li class="roadmap-item is-current">
+              <span class="roadmap-stage">02</span>
+              <span>Snake &amp; Space modes, timer &amp; live WPM/accuracy</span>
+              <span class="roadmap-pill">ACTIVE</span>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-stage">03</span>
+              <span>Custom KS SVG logo, favicon &amp; sound effects</span>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-stage">04</span>
+              <span>LocalStorage scores &amp; live leaderboard</span>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-stage">05</span>
+              <span>Testing, polish &amp; deployment</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand footer-brand" aria-label="KEYSTRIKE Home">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <span class="brand-mark-text">KS</span>
+          <span class="brand-mark-slash"></span>
+        </span>
+        <span class="brand-name">KEYSTRIKE</span>
+      </a>
+      <p class="footer-tagline">Type Fast. Strike Hard.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#play">Play</a>
+        <a href="#how-to-play">Guide</a>
+        <a href="#leaderboard">Ranks</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Game-Over Results Modal -->
+  <div class="modal-overlay" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="results-title" hidden>
+    <div class="modal-card results-card">
+      <div class="results-header">
+        <div>
+          <p class="arena-code-label" id="results-mode-label">// SPACE MODE COMPLETE</p>
+          <h3 class="results-title" id="results-title">MISSION SUMMARY</h3>
+        </div>
+        <div class="results-grade" id="results-grade" aria-label="Performance grade">A</div>
+      </div>
+
+      <div class="results-stats-grid">
+        <div class="result-stat">
+          <span class="hud-label">WPM</span>
+          <span class="result-value stat-cyan" id="res-wpm">0</span>
+        </div>
+        <div class="result-stat">
+          <span class="hud-label">ACCURACY</span>
+          <span class="result-value" id="res-accuracy">100%</span>
+        </div>
+        <div class="result-stat">
+          <span class="hud-label">SCORE</span>
+          <span class="result-value stat-purple" id="res-score">0</span>
+        </div>
+        <div class="result-stat">
+          <span class="hud-label">BEST COMBO</span>
+          <span class="result-value stat-cyan" id="res-combo">x0</span>
+        </div>
+        <div class="result-stat">
+          <span class="hud-label">WORDS CLEARED</span>
+          <span class="result-value" id="res-words">0</span>
+        </div>
+        <div class="result-stat">
+          <span class="hud-label">MISSED</span>
+          <span class="result-value stat-error" id="res-missed">0</span>
+        </div>
+      </div>
+
+      <div class="results-chars-row">
+        <span>CORRECT CHARS: <strong class="stat-cyan" id="res-correct-chars">0</strong></span>
+        <span>INCORRECT CHARS: <strong class="stat-error" id="res-wrong-chars">0</strong></span>
+      </div>
+
+      <div class="results-actions">
+        <button type="button" class="btn btn-primary" id="results-restart-btn">
+          <span>PLAY AGAIN</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="results-modes-btn">
+          CHOOSE MODE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game-core.js"></script>
+  <script src="snake-mode.js"></script>
+  <script src="space-mode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
